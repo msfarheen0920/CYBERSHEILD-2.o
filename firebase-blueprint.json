@@ -1,0 +1,309 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user preferences, display name, and completed safety checklist items. Strictly owner-only.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in greetings.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "language": {
+          "type": "string",
+          "description": "Preferred UI language code.",
+          "enum": ["en", "te", "hi"]
+        },
+        "theme": {
+          "type": "string",
+          "description": "Preferred color theme.",
+          "enum": ["dark", "light"]
+        },
+        "alertsEnabled": {
+          "type": "boolean",
+          "description": "Whether security alert notifications are shown."
+        },
+        "completedChecklist": {
+          "type": "array",
+          "description": "Bounded list of completed security checklist item IDs (max 20)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["ownerId", "displayName", "language", "theme", "alertsEnabled", "completedChecklist", "createdAt", "updatedAt"]
+    },
+    "UrlScan": {
+      "title": "UrlScan",
+      "description": "Owner-scoped URL phishing and scam analysis result.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "hostname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["SAFE", "SUSPICIOUS", "DANGEROUS"]
+        },
+        "riskScore": {
+          "type": "number"
+        },
+        "analysisSource": {
+          "type": "string",
+          "enum": ["threat_intel", "heuristic", "hybrid"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "reasons": {
+          "type": "array"
+        },
+        "indicators": {
+          "type": "array"
+        },
+        "recommendations": {
+          "type": "array"
+        },
+        "httpsAvailable": {
+          "type": "boolean"
+        },
+        "isShortened": {
+          "type": "boolean"
+        },
+        "threatIntelChecked": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "url",
+        "hostname",
+        "riskLevel",
+        "riskScore",
+        "analysisSource",
+        "summary",
+        "reasons",
+        "indicators",
+        "recommendations",
+        "httpsAvailable",
+        "isShortened",
+        "threatIntelChecked",
+        "createdAt"
+      ]
+    },
+    "IncidentReport": {
+      "title": "IncidentReport",
+      "description": "Guided cyber incident draft owned by a user. Never stores passwords, OTPs, PINs, or banking credentials.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "incidentType": {
+          "type": "string",
+          "enum": [
+            "phishing_website",
+            "financial_fraud",
+            "suspicious_call",
+            "social_media_fraud",
+            "identity_theft",
+            "account_hacking",
+            "suspicious_message",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "incidentDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 32,
+          "pattern": "^[0-9\\-]+$"
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "evidenceFileName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "reviewed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "incidentType",
+        "description",
+        "incidentDate",
+        "details",
+        "evidenceFileName",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "User Cyber Academy module completion and quiz results.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "quizScore": {
+          "type": "number"
+        },
+        "bestScore": {
+          "type": "number"
+        },
+        "attempts": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "moduleId", "completed", "quizScore", "bestScore", "attempts", "updatedAt"]
+    },
+    "SpamReport": {
+      "title": "SpamReport",
+      "description": "Community-submitted suspicious phone number report containing zero reporter PII.",
+      "type": "object",
+      "properties": {
+        "reporterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "normalizedPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 18,
+          "pattern": "^\\+[1-9][0-9]{6,15}$"
+        },
+        "countryCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 6,
+          "pattern": "^\\+[0-9]{1,4}$"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "bank_impersonation",
+            "otp_scam",
+            "kyc_fraud",
+            "tech_support",
+            "loan_scam",
+            "lottery_fraud",
+            "job_scam",
+            "robocall",
+            "other"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["reporterId", "normalizedPhone", "countryCode", "category", "summary", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and UI preferences document."
+    },
+    "/users/{userId}/scans/{scanId}": {
+      "schema": { "$ref": "#/entities/UrlScan" },
+      "description": "URL scan history records owned strictly by userId."
+    },
+    "/users/{userId}/incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/IncidentReport" },
+      "description": "Incident response guidance drafts owned strictly by userId."
+    },
+    "/users/{userId}/progress/{moduleId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Cyber Academy module completion and quiz results owned strictly by userId."
+    },
+    "/spamReports/{reportId}": {
+      "schema": { "$ref": "#/entities/SpamReport" },
+      "description": "Community suspicious phone number reports without reporter PII."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Cyber Shield",
+  "description": "Your Digital Safety Companion — phishing URL analyzer, spam call awareness, password safety center, digital privacy guide, cyber academy, AI security assistant, and incident response helper in English, Telugu, and Hindi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
